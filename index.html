@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marketing Portfolio Workspace</title>
+<meta name="claude:search" content="A Meta Business Suite-style portfolio workspace for a social media marketer. Manage business portfolios, clients, Facebook Pages, ad accounts, social accounts, creatives, campaigns and case studies, with reports and a public portfolio view. Demo data is labeled.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--navy:#101828;--bg:#F5F7FA;--card:#fff;--line:#E4E7EC;--slate:#667085;--blue:#1877F2;--green:#12B76A;--red:#D92D20;--text:#101828;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1220;--card:#131C2E;--line:#243049;--slate:#98A2B3;--text:#F2F4F7}}
+:root[data-theme="dark"]{--bg:#0B1220;--card:#131C2E;--line:#243049;--slate:#98A2B3;--text:#F2F4F7}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--blue)}
+.app{display:flex;min-height:100vh}
+aside{width:232px;background:var(--navy);color:#cbd5e1;padding:14px 10px;position:sticky;top:0;height:100vh;overflow:auto;flex:none}
+aside.c{width:0;padding:0;overflow:hidden}
+.brand{color:#fff;font-weight:600;padding:6px 10px 14px;font-size:15px}
+.grp{font-size:12px;color:#7c8aa5;padding:14px 10px 4px}
+.nav{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;padding:7px 10px;border-radius:6px;cursor:pointer;font:inherit}
+.nav:hover{background:#1d2939}.nav.on{background:var(--blue);color:#fff}
+main{flex:1;min-width:0}
+header{display:flex;gap:10px;align-items:center;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header input{flex:1;max-width:380px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:7px 12px;border-radius:6px;cursor:pointer;font:inherit}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}.btn.d{color:var(--red)}
+input,select,textarea{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 10px;width:100%}
+.wrap{padding:20px;max-width:1180px}
+.crumb{color:var(--slate);font-size:13px;margin-bottom:4px}
+h1{font-size:20px;margin:0 0 14px;font-weight:600}h2{font-size:15px;margin:22px 0 10px;font-weight:600}
+.tools{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.tools input{max-width:280px}.tools select{width:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat,.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
+.stat b{font-size:24px;display:block;font-weight:600}.stat span{color:var(--slate)}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--slate);font-weight:500;cursor:pointer;font-size:13px}tr.r:hover{background:rgba(24,119,242,.06);cursor:pointer}
+.tag{padding:2px 8px;border-radius:10px;font-size:12px;background:rgba(24,119,242,.12);color:var(--blue)}
+.tag.g{background:rgba(18,183,106,.14);color:var(--green)}.tag.s{background:var(--line);color:var(--slate)}
+.gal{columns:3 220px;column-gap:12px}.gal .it{break-inside:avoid;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer}
+.gal .im{display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:600;background:var(--navy)}
+.gal .im img{width:100%;display:block}.gal .tx{padding:10px 12px}
+.ov{position:fixed;inset:0;background:rgba(16,24,40,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.md{background:var(--card);border-radius:10px;width:100%;max-width:560px;max-height:90vh;overflow:auto;padding:18px}
+.f{margin-bottom:10px}.f label{display:block;color:var(--slate);font-size:13px;margin-bottom:3px}
+.err{color:var(--red);font-size:12px}
+.dl{display:grid;grid-template-columns:150px 1fr;gap:6px 12px}.dl dt{color:var(--slate)}.dl dd{margin:0;overflow-wrap:anywhere}
+.bar{height:8px;background:var(--blue);border-radius:4px}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:10px 14px;border-radius:8px;z-index:30}
+.demo{color:var(--slate);font-size:12px}
+.empty{padding:28px;text-align:center;color:var(--slate)}
+.pub{max-width:880px;margin:0 auto;padding:28px 20px}
+@media(max-width:760px){aside{position:fixed;z-index:15;left:0}aside.c{width:0}.dl{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.md{animation:p .15s ease-out}@keyframes p{from{transform:translateY(6px);opacity:0}}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+var S={
+business:{t:'Business Portfolios',f:[['name','Business name','text',1],['category','Category','text'],['description','Description','area'],['page','Facebook Page URL','url'],['portfolio','Meta Business Portfolio ID','text'],['ig','Instagram','text'],['tiktok','TikTok','text'],['site','Website','url'],['contact','Contact','text'],['status','Status','sel:Active,Paused,Archived'],['vis','Visibility','sel:Private,Public']],c:['name','category','status','vis']},
+client:{t:'Clients',f:[['name','Client name','text',1],['industry','Industry','text'],['description','Description','area'],['site','Website','url'],['social','Social links','text'],['status','Status','sel:Active,Past,Prospect'],['vis','Visibility','sel:Private,Public']],c:['name','industry','status','vis']},
+fbpage:{t:'Facebook Pages',f:[['name','Page name','text',1],['url','Page URL','url'],['category','Category','text'],['followers','Followers (manual)','num'],['business','Associated business','text'],['description','Description','area'],['status','Status','sel:Active,Inactive'],['vis','Visibility','sel:Private,Public']],c:['name','business','followers','status']},
+adacct:{t:'Ad Accounts',f:[['name','Account name','text',1],['acctid','Ad account ID','text'],['url','Account link (Ads Manager URL)','url'],['business','Associated business','text'],['platform','Platform','sel:Meta,TikTok,Google,LinkedIn,Other'],['currency','Currency','text'],['status','Status','sel:Active,Disabled,Closed'],['notes','Notes','area'],['added','Date added','date']],c:['name','acctid','business','platform','currency','status','added']},
+social:{t:'Social Media Accounts',f:[['name','Account name','text',1],['platform','Platform','sel:Facebook,Instagram,TikTok,YouTube,LinkedIn,X,Pinterest,Other'],['username','Username','text'],['url','Account URL','url'],['business','Associated business','text'],['followers','Followers (manual)','num'],['description','Description','area'],['status','Status','sel:Active,Inactive'],['vis','Visibility','sel:Private,Public']],c:['name','platform','username','followers','status']},
+creative:{t:'Creative Portfolio',f:[['name','Project title','text',1],['business','Business or client','text'],['objective','Campaign objective','text'],['platform','Platform','text'],['category','Category','sel:Facebook Ads,Instagram Ads,Promotional Posters,Product Advertisements,Video Advertisements,Brand Awareness,Lead Generation,Social Media Graphics,Other'],['image','Image URL (optional)','url'],['description','Description','area'],['date','Date created','date'],['url','Project URL','url'],['vis','Visibility','sel:Private,Public']],c:['name','business','platform','category']},
+campaign:{t:'Campaigns',f:[['name','Campaign name','text',1],['account','Ad account','text'],['objective','Objective','text'],['platform','Platform','text'],['budget','Budget','num'],['duration','Duration','text'],['status','Status','sel:Planned,Running,Completed'],['audience','Target audience','area'],['spend','Spend','num'],['impressions','Impressions','num'],['reach','Reach','num'],['clicks','Clicks','num'],['leads','Leads','num'],['notes','Performance notes','area'],['source','Data source','sel:Manual entry,CSV import']],c:['name','platform','status','spend','clicks','leads']},
+casestudy:{t:'Case Studies',f:[['name','Project overview (title)','text',1],['client','Client or business','text'],['objective','Marketing objective','area'],['audience','Target audience','area'],['strategy','Advertising strategy','area'],['creative','Creative approach','area'],['execution','Campaign execution','area'],['duration','Duration','text'],['results','Results and performance','area'],['learnings','Key learnings','area'],['vis','Visibility','sel:Private,Public']],c:['name','client','duration','vis']}
+};
+var demo={
+business:[{name:'Sample Cafe Co.',category:'Food & Beverage',description:'Demo business entry.',page:'',status:'Active',vis:'Public'}],
+client:[{name:'Sample Client Ltd.',industry:'Retail',description:'Demo client entry.',status:'Active',vis:'Public'}],
+fbpage:[{name:'Sample Cafe Co.',business:'Sample Cafe Co.',category:'Cafe',followers:0,status:'Active',vis:'Public',description:'Demo page record. Replace followers with your real figure.'}],
+adacct:[{name:'Sample Cafe Ads',acctid:'000000000',business:'Sample Cafe Co.',platform:'Meta',currency:'PHP',status:'Active',added:'2026-01-05'}],
+social:[{name:'Sample Cafe Co.',platform:'Instagram',username:'@samplecafe',followers:0,status:'Active',vis:'Public'}],
+creative:[{name:'Demo: Grand Opening Poster',business:'Sample Cafe Co.',objective:'Brand awareness',platform:'Facebook',category:'Promotional Posters',description:'Demo creative. Add an image URL to replace this tile.',date:'2026-01-10',vis:'Public'}],
+campaign:[{name:'Demo: Opening Week Reach',account:'Sample Cafe Ads',objective:'Reach',platform:'Meta',budget:0,duration:'7 days',status:'Completed',spend:0,impressions:0,reach:0,clicks:0,leads:0,source:'Manual entry'}],
+casestudy:[{name:'Demo: Opening Week Campaign',client:'Sample Cafe Co.',objective:'Build local awareness.',results:'Add only real, verified results here.',duration:'7 days',vis:'Public'}]
+};
+var D={},ui={v:'dashboard',q:'',sort:null,pub:0,col:0},st=null;
+function load(){try{D=JSON.parse(localStorage.getItem('mpw')||'null')}catch(e){}if(!D){D=JSON.parse(JSON.stringify(demo));D._demo=1}}
+function save(){try{localStorage.setItem('mpw',JSON.stringify(D))}catch(e){}}
+function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
+var NAV=[['OVERVIEW',[['dashboard','Dashboard']]],['BUSINESS MANAGEMENT',[['business','Business Portfolios'],['client','Clients'],['fbpage','Facebook Pages'],['adacct','Ad Accounts']]],['SOCIAL MEDIA',[['social','Social Media Accounts'],['creative','Creative Portfolio']]],['MARKETING',[['campaign','Campaigns'],['casestudy','Case Studies'],['reports','Reports & Analytics']]],['SYSTEM',[['settings','Settings & Integrations']]]];
+function title(v){return v=='dashboard'?'Dashboard':v=='reports'?'Reports & Analytics':v=='settings'?'Settings & Integrations':S[v].t}
+function render(){
+ var a=document.getElementById('app');
+ if(ui.pub){a.innerHTML=pubView();return}
+ var n='';NAV.forEach(function(g){n+='<div class="grp">'+g[0]+'</div>';g[1].forEach(function(i){n+='<button class="nav'+(ui.v==i[0]?' on':'')+'" data-v="'+i[0]+'">'+i[1]+'</button>'})});
+ a.innerHTML='<aside class="'+(ui.col?'c':'')+'"><div class="brand">Marketing Workspace</div>'+n+'</aside><main><header><button class="btn" id="tg" aria-label="Toggle sidebar">Menu</button><input id="gs" placeholder="Search all records" value="'+e(ui.gq||'')+'"><span style="flex:1"></span><button class="btn" id="th">Dark mode</button><button class="btn" id="pv">Public view</button></header><div class="wrap">'+page()+'</div></main>';
+ var g=document.getElementById('gs');g.onkeydown=function(ev){if(ev.key=='Enter'){ui.gq=g.value;ui.v='search';render()}};
+}
+function page(){
+ var v=ui.v,h='<div class="crumb">Workspace / '+e(title(v))+'</div><h1>'+e(title(v))+'</h1>';
+ if(D._demo)h+='<p class="demo">Showing demo data. Delete the demo records and add your own; nothing here is real performance data.</p>';
+ if(v=='dashboard')return h+dash();if(v=='reports')return h+reports();if(v=='settings')return h+settings();if(v=='search')return h+gsearch();
+ if(v=='creative')return h+list(v,1);return h+list(v)
+}
+function cnt(k){return (D[k]||[]).length}
+function dash(){
+ var s=[['Business portfolios','business'],['Facebook Pages','fbpage'],['Ad accounts','adacct'],['Campaigns','campaign'],['Social accounts','social'],['Creatives','creative'],['Case studies','casestudy'],['Clients','client']];
+ var h='<div class="box" style="margin-bottom:14px"><b>Welcome back</b><div class="demo">Social media marketer and digital advertising specialist. Counts below are calculated from your records.</div></div><div class="stats">';
+ s.forEach(function(x){h+='<div class="stat" data-v="'+x[1]+'" style="cursor:pointer"><b>'+cnt(x[1])+'</b><span>'+x[0]+'</span></div>'});
+ h+='</div><h2>Featured projects</h2>'+gallery((D.creative||[]).slice(0,3),0)+'<h2>Recently added accounts</h2>'+tbl('social',(D.social||[]).slice(-4).reverse());
+ return h
+}
+function tbl(k,rows){
+ if(!rows.length)return '<div class="empty box">No records yet. Add your first one.</div>';
+ var f=S[k].f,cols=S[k].c,h='<div class="tw"><table><thead><tr>';
+ cols.forEach(function(c){h+='<th data-s="'+c+'">'+e(lab(k,c))+'</th>'});h+='<th>Link</th></tr></thead><tbody>';
+ rows.forEach(function(r){h+='<tr class="r" data-k="'+k+'" data-i="'+D[k].indexOf(r)+'">';cols.forEach(function(c){var x=r[c];h+='<td>'+(c=='status'||c=='vis'?'<span class="tag '+(x=='Active'||x=='Public'||x=='Completed'?'g':x=='Private'?'s':'')+'">'+e(x)+'</span>':e(x))+'</td>'});h+='<td>'+visitBtn(r)+'</td></tr>'});
+ return h+'</tbody></table></div>'
+}
+function lnk(r){return r.url||r.page||r.site||''}
+function visitBtn(r){var u=lnk(r);return /^https?:\/\//.test(u)?'<a class="btn vl" href="'+e(u)+'" target="_blank" rel="noopener noreferrer">Visit</a>':'<span class="demo">No link</span>'}
+function lab(k,c){for(var i=0;i<S[k].f.length;i++)if(S[k].f[i][0]==c)return S[k].f[i][1];return c}
+function list(k,gal){
+ var rows=(D[k]||[]).filter(function(r){return JSON.stringify(r).toLowerCase().indexOf(ui.q.toLowerCase())>-1});
+ if(ui.sort&&ui.sort.k==k)rows.sort(function(a,b){var x=a[ui.sort.c]||'',y=b[ui.sort.c]||'';return (x>y?1:x<y?-1:0)*ui.sort.d});
+ var h='<div class="tools"><input id="q" placeholder="Search this list" value="'+e(ui.q)+'"><button class="btn p" id="add" data-k="'+k+'">Add record</button>';
+ if(k=='campaign')h+='<label class="btn">Import CSV<input type="file" id="csv" accept=".csv" hidden></label>';
+ return h+'</div>'+(gal?gallery(rows,1):tbl(k,rows))
+}
+function gallery(rows,all){
+ if(!rows.length)return '<div class="empty box">No creatives yet.</div>';
+ var h='<div class="gal">';
+ rows.forEach(function(r,i){var h2=80+(i*37%90);h+='<div class="it" data-k="creative" data-i="'+D.creative.indexOf(r)+'">'+(r.image?'<div class="im"><img alt="'+e(r.name)+'" src="'+e(r.image)+'"></div>':'<div class="im" style="height:'+(100+h2)+'px;background:'+(i%2?'#1877F2':'#101828')+'">'+e(r.category)+'</div>')+'<div class="tx"><b>'+e(r.name)+'</b><div class="demo">'+e(r.business)+' / '+e(r.platform)+'</div></div></div>'});
+ return h+'</div>'
+}
+function sums(){var t={spend:0,impressions:0,reach:0,clicks:0,leads:0,by:{}};(D.campaign||[]).forEach(function(c){['spend','impressions','reach','clicks','leads'].forEach(function(m){t[m]+=+c[m]||0});var p=c.platform||'Other';t.by[p]=(t.by[p]||0)+(+c.spend||0)});return t}
+function reports(){
+ var t=sums(),h='<p class="demo">Figures are totals of manually entered or CSV-imported campaign records. No live integration is connected.</p><div class="stats">';
+ [['Ad spend',t.spend],['Impressions',t.impressions],['Reach',t.reach],['Clicks',t.clicks],['Leads',t.leads],['CTR',t.impressions?(t.clicks/t.impressions*100).toFixed(2)+'%':'n/a'],['CPC',t.clicks?(t.spend/t.clicks).toFixed(2):'n/a'],['CPL',t.leads?(t.spend/t.leads).toFixed(2):'n/a']].forEach(function(x){h+='<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'});
+ h+='</div><h2>Spend by platform</h2><div class="box">';var m=Math.max.apply(null,Object.keys(t.by).map(function(k){return t.by[k]}).concat([1]));
+ var ks=Object.keys(t.by);if(!ks.length)h+='<div class="empty">Add campaigns to see platform comparison.</div>';
+ ks.forEach(function(k){h+='<div style="margin-bottom:10px">'+e(k)+' <span class="demo">'+t.by[k]+'</span><div class="bar" style="width:'+(t.by[k]/m*100)+'%"></div></div>'});
+ return h+'</div><h2>Campaigns</h2>'+tbl('campaign',D.campaign||[])
+}
+function settings(){return '<div class="box"><b>Integrations</b><p class="demo">Meta Graph and Marketing API, Instagram Graph API, TikTok, YouTube Data and LinkedIn are planned as backend OAuth integrations. Until then every record is marked manual. Never enter passwords or access tokens in this page.</p></div><h2>Data</h2><div class="box"><p class="demo">Records are saved in this browser only. Export a backup before clearing browser data.</p><button class="btn" id="exp">Export JSON</button> <button class="btn d" id="rst">Reset to demo data</button></div>'}
+function gsearch(){var q=(ui.gq||'').toLowerCase(),h='';Object.keys(S).forEach(function(k){var r=(D[k]||[]).filter(function(x){return JSON.stringify(x).toLowerCase().indexOf(q)>-1});if(r.length)h+='<h2>'+S[k].t+'</h2>'+tbl(k,r)});return h||'<div class="empty box">No matches.</div>'}
+function pubView(){
+ var P=function(k){return (D[k]||[]).filter(function(x){return x.vis=='Public'})},h='<div class="pub"><button class="btn" id="pv">Back to workspace</button><h1 style="font-size:30px;margin-top:22px">Social media marketer and digital advertising specialist</h1><p style="max-width:60ch">I plan, run and report on paid and organic social campaigns. Below is a selection of real work samples. Private business records are not shown here.</p><h2>Services</h2><p>Meta ads, Facebook Page management, creative direction for social ads, campaign reporting.</p>';
+ h+='<h2>Featured businesses</h2>'+(P('business').map(function(b){return '<div class="box" style="margin-bottom:8px"><b>'+e(b.name)+'</b> <span class="demo">'+e(b.category)+'</span><div>'+e(b.description)+'</div></div>'}).join('')||'<div class="empty">Nothing public yet.</div>');
+ h+='<h2>Creative gallery</h2>'+gallery(P('creative'),1)+'<h2>Case studies</h2>'+(P('casestudy').map(function(c){return '<div class="box" style="margin-bottom:8px"><b>'+e(c.name)+'</b><div class="demo">'+e(c.client)+' / '+e(c.duration)+'</div><p>'+e(c.results)+'</p></div>'}).join('')||'<div class="empty">Nothing public yet.</div>');
+ return h+'</div>'
+}
+function modal(h){var o=document.createElement('div');o.className='ov';o.innerHTML='<div class="md">'+h+'</div>';o.onclick=function(x){if(x.target==o)o.remove()};document.body.appendChild(o);return o}
+function detail(k,i){
+ var r=D[k][i],h='<h1>'+e(r[S[k].f[0][0]])+'</h1><dl class="dl">';
+ S[k].f.forEach(function(f){if(r[f[0]]!==undefined&&r[f[0]]!=='')h+='<dt>'+e(f[1])+'</dt><dd>'+(f[2]=='url'?'<a href="'+e(r[f[0]])+'" target="_blank" rel="noopener noreferrer">'+e(r[f[0]])+'</a>':e(r[f[0]]))+'</dd>'});
+ var o=modal(h+'</dl><div class="tools" style="margin-top:14px">'+visitBtn(r)+'<button class="btn p" id="ed">Edit</button><button class="btn d" id="dl">Delete</button><button class="btn" id="cl">Close</button></div>');
+ o.querySelector('#cl').onclick=function(){o.remove()};
+ o.querySelector('#ed').onclick=function(){o.remove();form(k,i)};
+ o.querySelector('#dl').onclick=function(){o.remove();var c=modal('<h1>Delete this record?</h1><p>This removes "'+e(r[S[k].f[0][0]])+'" from your workspace.</p><div class="tools"><button class="btn d" id="y">Delete</button><button class="btn" id="n">Cancel</button></div>');c.querySelector('#n').onclick=function(){c.remove()};c.querySelector('#y').onclick=function(){D[k].splice(i,1);save();c.remove();toast('Deleted');render()}}
+}
+function form(k,i){
+ var r=i==null?{}:D[k][i],h='<h1>'+(i==null?'Add':'Edit')+' record</h1>';
+ S[k].f.forEach(function(f){var t=f[2],v=r[f[0]]==null?'':r[f[0]],c;
+  if(t.indexOf('sel:')==0)c='<select name="'+f[0]+'">'+t.slice(4).split(',').map(function(o){return '<option'+(o==v?' selected':'')+'>'+o+'</option>'}).join('')+'</select>';
+  else if(t=='area')c='<textarea name="'+f[0]+'" rows="3">'+e(v)+'</textarea>';
+  else c='<input name="'+f[0]+'" type="'+(t=='num'?'number':t=='date'?'date':t=='url'?'url':'text')+'" value="'+e(v)+'">';
+  h+='<div class="f"><label>'+e(f[1])+(f[3]?' *':'')+'</label>'+c+'<div class="err"></div></div>'});
+ var o=modal(h+'<div class="tools"><button class="btn p" id="sv">Save record</button><button class="btn" id="cn">Cancel</button></div>');
+ o.querySelector('#cn').onclick=function(){o.remove()};
+ o.querySelector('#sv').onclick=function(){
+  var n={},ok=1;S[k].f.forEach(function(f){var el=o.querySelector('[name="'+f[0]+'"]'),v=el.value.trim(),er=el.parentNode.querySelector('.err');er.textContent='';
+   if(f[3]&&!v){er.textContent='Required';ok=0}
+   if(f[2]=='url'&&v&&!/^https?:\/\//.test(v)){er.textContent='Start with https://';ok=0}
+   n[f[0]]=f[2]=='num'&&v!==''?+v:v});
+  if(!ok)return;if(i==null){(D[k]=D[k]||[]).push(n)}else D[k][i]=n;
+  save();o.remove();toast('Saved');render()}
+}
+document.addEventListener('click',function(x){
+ var t=x.target,c;if(t.closest('a.vl'))return;
+ if(t.id=='tg'){ui.col=!ui.col;render();return}
+ if(t.id=='th'){var d=document.documentElement;d.dataset.theme=d.dataset.theme=='dark'?'light':'dark';return}
+ if(t.id=='pv'){ui.pub=!ui.pub;render();return}
+ if(t.id=='add'){form(t.dataset.k);return}
+ if(t.id=='exp'){var b=new Blob([JSON.stringify(D,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='portfolio-backup.json';a.click();return}
+ if(t.id=='rst'){D=JSON.parse(JSON.stringify(demo));D._demo=1;save();toast('Reset');render();return}
+ if(c=t.closest('[data-v]')){ui.v=c.dataset.v;ui.q='';render();return}
+ if(c=t.closest('th[data-s]')){var k=ui.v;ui.sort={k:k,c:c.dataset.s,d:ui.sort&&ui.sort.c==c.dataset.s?-ui.sort.d:1};render();return}
+ if(c=t.closest('[data-i]')){detail(c.dataset.k,+c.dataset.i)}
+});
+document.addEventListener('input',function(x){if(x.target.id=='q'){ui.q=x.target.value;var p=x.target.selectionStart;render();var q=document.getElementById('q');q.focus();q.setSelectionRange(p,p)}});
+document.addEventListener('change',function(x){
+ if(x.target.id!='csv')return;var f=x.target.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){var L=r.result.split(/\r?\n/).filter(Boolean),H=L.shift().split(',').map(function(s){return s.trim().toLowerCase()}),n=0;
+  L.forEach(function(l){var p=l.split(','),o={source:'CSV import',status:'Completed'};H.forEach(function(h,i){o[h]=/^(spend|budget|impressions|reach|clicks|leads)$/.test(h)?+p[i]||0:(p[i]||'').trim()});if(o.name){D.campaign.push(o);n++}});
+  save();toast(n+' campaigns imported');render()};r.readAsText(f)});
+load();render();
+</script>
+</body>
+</html>
