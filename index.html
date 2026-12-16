@@ -51,7 +51,7 @@ th{color:var(--slate);font-weight:500;cursor:pointer;font-size:13px}tr.r:hover{b
 .empty{padding:28px;text-align:center;color:var(--slate)}
 .nt{display:flex;gap:14px;align-items:flex-start}.nl{width:220px;flex:none;display:flex;flex-direction:column;gap:8px}
 .ni{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;cursor:pointer;overflow:hidden}.ni.on{border-color:var(--blue)}.ni b,.ni .demo{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nd{flex:1;min-width:0}.nb{display:flex;gap:10px;align-items:center;margin-bottom:8px}.nb input{font-size:18px;border:0;background:none;padding:4px 0;outline:0;max-width:420px}.nb input:focus{box-shadow:0 1px 0 var(--blue)}
+.nd{flex:1;min-width:0}.wrap:has(.nt){max-width:none}.nt{max-width:1180px;margin:0 auto}body.fm aside,body.fm header,body.fm .crumb,body.fm .nl{display:none}body.fm .wrap{padding:12px}body.fm .nt{max-width:none}body.fm .tb{top:0}body.fm .pg{max-width:900px}.nb{display:flex;gap:10px;align-items:center;margin-bottom:8px}.nb input{font-size:18px;border:0;background:none;padding:4px 0;outline:0;max-width:420px}.nb input:focus{box-shadow:0 1px 0 var(--blue)}
 .tb{display:flex;flex-wrap:wrap;gap:4px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:5px 12px;position:sticky;top:58px;z-index:4}
 .tbn{background:none;border:0;color:var(--text);padding:5px 8px;border-radius:4px;cursor:pointer;font:inherit}.tbn:hover{background:var(--line)}.tb select{width:auto;border:0;padding:4px}.sp{width:1px;height:20px;background:var(--line);margin:0 4px}
 .pgw{background:var(--bg);padding:18px 0}.pg{background:#fff;color:#202124;max-width:816px;min-height:1056px;margin:0 auto;padding:72px 80px;box-shadow:0 1px 3px rgba(60,64,67,.3);border:1px solid var(--line)}
@@ -96,7 +96,7 @@ function toast(m){var t=document.createElement('div');t.className='toast';t.text
 var NAV=[['OVERVIEW',[['dashboard','Dashboard']]],['ADVERTISING',[['adacct','Ad Accounts']]],['SOCIAL MEDIA',[['social','All Accounts']].concat(PL.map(function(p){return ['p:'+p,p]}))],['CONTENT',[['creative','Creative Portfolio'],['notes','Notes']]],['SYSTEM',[['settings','Settings & Integrations']]]];
 function title(v){return v=='dashboard'?'Dashboard':v=='settings'?'Settings & Integrations':v=='search'?'Search results':v=='notes'?'Notes':v.indexOf('p:')==0?v.slice(2):S[v].t}
 function render(){
- var a=document.getElementById('app');
+ var a=document.getElementById('app');document.body.classList.remove('fm');
  if(ui.pub){a.innerHTML=pubView();return}
  var n='';NAV.forEach(function(g){var o=!(ui.cg||{})[g[0]];n+='<button class="gh" data-g="'+g[0]+'" aria-expanded="'+o+'"><span>'+g[0]+'</span><span>'+(o?'−':'+')+'</span></button>';(o?g[1]:[]).forEach(function(i){n+='<button class="nav'+(ui.v==i[0]?' on':'')+'" data-v="'+i[0]+'">'+i[1]+'</button>'})});
  a.innerHTML='<aside class="'+(ui.col?'c':'')+'"><div class="brand">Reymark&rsquo;s Workspace</div>'+n+'</aside><main><header><button class="btn" id="tg" aria-label="Toggle sidebar">Menu</button><input id="gs" placeholder="Search all records" value="'+e(ui.gq||'')+'"><span style="flex:1"></span><button class="btn" id="th">Dark mode</button><button class="btn" id="pv">Public view</button>'+(uid?'<button class="btn" id="so">Sign out</button>':'')+'</header><div class="wrap">'+page()+'</div></main>';
@@ -201,14 +201,14 @@ function notesView(){
  ns.forEach(function(x){h+='<div class="ni'+(x.id==ui.nid?' on':'')+'" data-n="'+x.id+'"><b>'+e(x.title||'Untitled document')+'</b><div class="demo">'+e(plain(x.html).slice(0,60)||'Empty')+'</div></div>'});
  h+='</div><div class="nd">';
  if(!n)return h+'<div class="empty box">No notes yet. Create your first note.</div></div></div>';
- return h+'<div class="nb"><input id="ntl" placeholder="Untitled document" value="'+e(n.title)+'"><span class="demo" id="nst">Saved</span><span style="flex:1"></span><button class="btn d" id="ndel">Delete</button></div><div class="tb">'+TB+'</div><div class="pgw"><div class="pg"><div id="ned" contenteditable="true" spellcheck="true"></div></div></div></div></div>'
+ return h+'<div class="nb"><input id="ntl" placeholder="Untitled document" value="'+e(n.title)+'"><span class="demo" id="nst">Saved</span><span style="flex:1"></span><button class="btn" id="nfv">'+(ui.full?'Exit full view':'Full view')+'</button> <button class="btn d" id="ndel">Delete</button></div><div class="tb">'+TB+'</div><div class="pgw"><div class="pg"><div id="ned" contenteditable="true" spellcheck="true"></div></div></div></div></div>'
 }
 function bindNotes(){
  var ed=document.getElementById('ned'),n=curNote(),rng=null;
  document.getElementById('nn').onclick=function(){var x={id:Date.now(),title:'',html:'',t:Date.now()};D.notes.push(x);ui.nid=x.id;save();render()};
  document.querySelectorAll('.ni').forEach(function(el){el.onclick=function(){ui.nid=+el.dataset.n;render()}});
  if(!ed||!n)return;
- ed.innerHTML=n.html;
+ ed.innerHTML=n.html;var fv=document.getElementById('nfv');fv.onclick=function(){ui.full=!ui.full;document.body.classList.toggle('fm',ui.full);fv.textContent=ui.full?'Exit full view':'Full view'};document.body.classList.toggle('fm',!!ui.full);ed.addEventListener('keydown',function(ev){if(ev.key=='Escape'&&ui.full)fv.click()});
  var stat=document.getElementById('nst'),ti=document.getElementById('ntl');
  function sv(){n.html=ed.innerHTML;n.title=ti.value;n.t=Date.now();save();
   var w=ed.innerText.trim().split(/\s+/).filter(Boolean).length;stat.textContent='Saved ('+w+' words)';
